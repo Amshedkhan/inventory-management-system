@@ -38,7 +38,7 @@
               <span class="ms-3">Dashboard</span>
             </a>
           </li>
-
+          @role('Super Admin')
           <li>
             <a
               href="{{ route('user.index') }}"
@@ -54,7 +54,17 @@
               <span class="ms-3">User Managment</span>
             </a>
           </li>
+          <li>
+            <a
+              href="#"
+              class="flex items-center p-4 px-2 text-white {{ request()->routeIs('requisitions.*') ? 'bg-[#00B6DB]' : '' }} hover:bg-[#00B6DB]  rounded-[10px]"
+            >
 
+              <img
+                src="{{ asset('assets/icons/requisitions.png') }}"
+                alt=""
+                class="w-[20px] h-[20px] block "
+              />
 
           <li>
             <a
@@ -74,6 +84,24 @@
 
 
          
+          @endrole
+
+
+          <li>
+            <a
+              href="#"
+              class="flex items-center p-4 px-2 text-white {{ request()->routeIs('requisitions.*') ? 'bg-[#00B6DB]' : '' }} hover:bg-[#00B6DB]  rounded-[10px]"
+            >
+
+              <img
+                src="{{ asset('assets/icons/notifications.png') }}"
+                alt=""
+                class="w-[20px] h-[20px] block "
+              />
+
+              <span class="ms-3">Notifications</span>
+            </a>
+          </li>
 
         </ul>
       
@@ -85,10 +113,13 @@
 
         
         <div class="px-3 pb-3">
-          <button class="bg-white rounded-[10px] flex justify-center items-center gap-2 py-3 w-full text-[#1D384F] cursor-pointer">
-            <img src="../assets/export-icon.svg" alt="">
-            Logout
-          </button>
+          <form action="{{ route('logout') }}" method="POST">
+            @csrf
+            <button class="bg-white rounded-[10px] flex justify-center items-center gap-2 py-3 w-full text-[#1D384F] cursor-pointer">
+              <img src="../assets/export-icon.svg" alt="">
+              Logout
+            </button>
+          </form>
         </div>
 
       </div>

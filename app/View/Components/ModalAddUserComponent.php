@@ -5,6 +5,7 @@ namespace App\View\Components;
 use Closure;
 use Illuminate\Contracts\View\View;
 use Illuminate\View\Component;
+use Spatie\Permission\Models\Role;
 
 class ModalAddUserComponent extends Component
 {
@@ -21,6 +22,8 @@ class ModalAddUserComponent extends Component
      */
     public function render(): View|Closure|string
     {
-        return view('components.modal-add-user-component');
+        $roles = Role::all();
+
+        return view('components.modal-add-user-component',compact('roles'));
     }
 }

@@ -73,7 +73,7 @@
 <div class="max-w-md bg-gradient-to-br from-[#D9F4FA] to-[#D9F0FC] rounded-2xl shadow-2xl p-10 self-center ">
     <div class="text-center mb-6">
    <div class="flex items-center justify-center mb-6">
-  <img src="./assets/tr.png" alt="App Logo" class="w-14 h-14 mr-3">
+  <img src="{{ asset('assets/tr.png') }}" alt="App Logo" class="w-14 h-14 mr-3">
   <h2 class="text-[22px] mt-2 font-bold text-left">
   <span class="text-[#0084D0] ">Inventory Management</span>
   <span class="text-[#0092B9]"> System</span>
@@ -85,10 +85,11 @@
 <p class="font-semibold text-[#2E9BD2] text-[13px]">Sign in to access your intelligent inventory management portal</p>
     </div>
 
-    <form class="space-y-4">
+    <form class="space-y-4" action="{{ route('login.submit') }}" method="POST">
+      @csrf
       <div>
 <label class="font-semibold text-[#0C4A6E] text-[14px] block mt-1">Email Address</label>
-      <input type="email" placeholder="example@email.com"
+      <input type="email" name="email" placeholder="example@email.com"
        class="w-full mt-1 px-4 py-2 border border-gray-300 rounded-lg 
               focus:ring-2 focus:ring-cyan-500 focus:outline-none 
               placeholder-[#2E9BD2]" />
@@ -96,7 +97,7 @@
       <div>
         <label class="font-semibold text-[#0C4A6E] text-[14px] block mt-4">Password</label>
         <div class="relative">
-          <input type="password" placeholder="************"
+          <input type="password" name="password" placeholder="************"
             class="w-full mt-1 px-4 py-2 border border-gray-300 rounded-lg 
               focus:ring-2 focus:ring-cyan-500 focus:outline-none 
               placeholder-[#2E9BD2]" />
