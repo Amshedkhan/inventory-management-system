@@ -18,7 +18,6 @@ return new class extends Migration
             $table->foreignId('category_id')->constrained();
             $table->foreignId('type_id')->constrained('types');
             $table->integer('quantity')->default(0);
-            $table->string('condition')->nullable();
             $table->string('brand')->nullable();
             $table->string('vendor')->nullable();
             $table->foreignId('unit_id')->nullable()->constrained('units');

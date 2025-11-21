@@ -1,8 +1,6 @@
 <?php
 
-use App\Http\Controllers\AuthController;
-use App\Http\Controllers\DashboardController;
-use App\Http\Controllers\UserManagmentController;
+use App\Http\Controllers\{AuthController, DashboardController, UserManagmentController, RequisitionController};
 use Illuminate\Support\Facades\Route;
 
 
@@ -11,6 +9,10 @@ Route::get('/',[AuthController::class,'loginPage'])->name('login.page');
 Route::get('/dashboard',[DashboardController::class,'dashboard'])->name('dashboard');
 
 Route::resource('user',UserManagmentController::class);
+
+Route::get('requisitions', [RequisitionController::class, 'index'])->name('requisitions.index');
+Route::get('requisitions/data', [RequisitionController::class, 'data'])->name('requisitions.data');
+Route::get('requisitions/create', [RequisitionController::class, 'create'])->name('requisitions.create');
 
 
 

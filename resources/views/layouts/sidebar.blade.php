@@ -56,6 +56,23 @@
           </li>
 
 
+          <li>
+            <a
+              href="{{ route('requisitions.index') }}"
+              class="flex items-center p-4 px-2 text-white {{ request()->routeIs('requisitions.*') ? 'bg-[#00B6DB]' : '' }} hover:bg-[#00B6DB]  rounded-[10px]"
+            >
+
+              <img
+                src="{{ asset('assets/request.svg') }}"
+                alt=""
+                class="w-[20px] h-[20px] block "
+              />
+
+              <span class="ms-3">Requests</span>
+            </a>
+          </li>
+
+
          
 
         </ul>
