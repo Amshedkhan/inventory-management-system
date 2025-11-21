@@ -60,8 +60,9 @@
               />
 
               <div class="flex flex-col text-left">
-                <p class="font-semibold text-[#64748B]">User Name</p>
-                <p class="text-[#64748B]">Requester</p>
+                <p class="font-semibold text-[#64748B]">{{ auth()->user()->name }}</p>
+                <p class="text-[#64748B]">{{ auth()->user()->getRoleNames()->first() }}
+                </p>
               </div>
 
             </button>
@@ -72,9 +73,9 @@
             id="dropdown-user"
           >
             <div class="px-4 py-3" role="none">
-              <p class="text-sm text-gray-900" role="none">Neil Sims</p>
+              <p class="text-sm text-gray-900" role="none">{{ auth()->user()->name }}</p>
               <p class="text-sm font-medium text-gray-900 truncate" role="none">
-                neil.sims@flowbite.com
+                {{ auth()->user()->email }}
               </p>
             </div>
             <ul class="py-1" role="none">
@@ -103,12 +104,14 @@
                 >
               </li>
               <li>
-                <a
-                  href="#"
-                  class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
+                <form action="{{ route('logout') }}" method="POST">
+                  @csrf
+                  <button type="submit"
+                  class="block w-full text-start px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
                   role="menuitem"
-                  >Sign out</a
-                >
+                  >Sign out</button>
+                </form>
+              
               </li>
             </ul>
           </div>

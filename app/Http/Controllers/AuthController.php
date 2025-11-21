@@ -32,4 +32,10 @@ class AuthController extends Controller
 
         return to_route('login')->with('message', 'You have been logged out successfully.');
     }
+
+
+
+    public function forgetPasswordPage(){
+        return view('pages.auth.forgetpassword');
+    }
 }

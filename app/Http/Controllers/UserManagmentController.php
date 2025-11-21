@@ -2,10 +2,12 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Validator;
+use App\Models\User;
 use DataTables;
 use DB;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Validator;
+use Illuminate\Support\Facades\Hash;
 
 class UserManagmentController extends Controller
 {
@@ -51,9 +53,11 @@ class UserManagmentController extends Controller
             if ($validator->fails()) {
                 return response()->json(['error' => $validator->errors()], 400);
             }
-           
-            
-           
+             $obj = $request->all();
+             $obj['password'] = Hash::make($request->password);
+             $user = User::updateOrCreate(['id' => $request->user_id],$obj);
+             $user->assignRole($request->role_id);
+
             
             return response()->json([
                'status' => 200,

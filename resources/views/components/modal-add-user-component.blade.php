@@ -38,11 +38,11 @@
 
             <div>
                 <label class="block text-sm font-medium text-gray-700 mb-1">Role *</label>
-                <select name="role_id" class="w-full bg-[#F1F5F9] text-[#1D384F] border border-black/20 rounded-[8px] !p-2 focus:outline-none focus:ring-0">
-                <option>Select role</option>
-                <option>Admin</option>
-                <option>Editor</option>
-                <option>Viewer</option>
+                <select name="role_id" class="w-full bg-[#F1F5F9] text-[#1D384F] border border-black/20 rounded-[8px] !p-2 focus:outline-none focus:ring-0 select2">
+                <option value="">Select role</option>
+                @foreach ($roles as $role)
+                     <option value="{{ $role->name }}">{{ $role->name }}</option>
+                @endforeach
                 </select>
                 <small class="err role_id_err text-red-500"></small>
             </div>

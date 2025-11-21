@@ -38,7 +38,7 @@
               <span class="ms-3">Dashboard</span>
             </a>
           </li>
-
+          @role('Super Admin')
           <li>
             <a
               href="{{ route('user.index') }}"
@@ -54,9 +54,115 @@
               <span class="ms-3">User Managment</span>
             </a>
           </li>
+          <li>
+            <a
+              href="#"
+              class="flex items-center p-4 px-2 text-white {{ request()->routeIs('requisitions.*') ? 'bg-[#00B6DB]' : '' }} hover:bg-[#00B6DB]  rounded-[10px]"
+            >
 
+              <img
+                src="{{ asset('assets/icons/requisitions.png') }}"
+                alt=""
+                class="w-[20px] h-[20px] block "
+              />
 
+              <span class="ms-3">Requisitions</span>
+            </a>
+          </li>
+          <li>
+            <a
+              href="#"
+              class="flex items-center p-4 px-2 text-white {{ request()->routeIs('requisitions.*') ? 'bg-[#00B6DB]' : '' }} hover:bg-[#00B6DB]  rounded-[10px]"
+            >
+
+              <img
+                src="{{ asset('assets/icons/product_management.png') }}"
+                alt=""
+                class="w-[20px] h-[20px] block "
+              />
+
+              <span class="ms-3">Product Management</span>
+            </a>
+          </li>
+          <li>
+            <a
+              href="#"
+              class="flex items-center p-4 px-2 text-white {{ request()->routeIs('requisitions.*') ? 'bg-[#00B6DB]' : '' }} hover:bg-[#00B6DB]  rounded-[10px]"
+            >
+
+              <img
+                src="{{ asset('assets/icons/settings.png') }}"
+                alt=""
+                class="w-[20px] h-[20px] block "
+              />
+
+              <span class="ms-3">System Settings</span>
+            </a>
+          </li>
+          <li>
+            <a
+              href="#"
+              class="flex items-center p-4 px-2 text-white {{ request()->routeIs('requisitions.*') ? 'bg-[#00B6DB]' : '' }} hover:bg-[#00B6DB]  rounded-[10px]"
+            >
+
+              <img
+                src="{{ asset('assets/icons/audit_logs.png') }}"
+                alt=""
+                class="w-[20px] h-[20px] block "
+              />
+
+              <span class="ms-3">Audit Logs</span>
+            </a>
+          </li>
+          <li>
+            <a
+              href="#"
+              class="flex items-center p-4 px-2 text-white {{ request()->routeIs('requisitions.*') ? 'bg-[#00B6DB]' : '' }} hover:bg-[#00B6DB]  rounded-[10px]"
+            >
+
+              <img
+                src="{{ asset('assets/icons/reports.png') }}"
+                alt=""
+                class="w-[20px] h-[20px] block "
+              />
+
+              <span class="ms-3">Reports</span>
+            </a>
+          </li>
+          <li>
+            <a
+              href="#"
+              class="flex items-center p-4 px-2 text-white {{ request()->routeIs('requisitions.*') ? 'bg-[#00B6DB]' : '' }} hover:bg-[#00B6DB]  rounded-[10px]"
+            >
+
+              <img
+                src="{{ asset('assets/icons/profile.png') }}"
+                alt=""
+                class="w-[20px] h-[20px] block "
+              />
+
+              <span class="ms-3">Profile</span>
+            </a>
+          </li>
          
+          @endrole
+
+
+          <li>
+            <a
+              href="#"
+              class="flex items-center p-4 px-2 text-white {{ request()->routeIs('requisitions.*') ? 'bg-[#00B6DB]' : '' }} hover:bg-[#00B6DB]  rounded-[10px]"
+            >
+
+              <img
+                src="{{ asset('assets/icons/notifications.png') }}"
+                alt=""
+                class="w-[20px] h-[20px] block "
+              />
+
+              <span class="ms-3">Notifications</span>
+            </a>
+          </li>
 
         </ul>
       

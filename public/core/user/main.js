@@ -3,6 +3,7 @@ $(document).on('click','.add-new-user',function(){
      $("#createUserModal").addClass('flex');
      $('#submitForm')[0].reset();
      $(".err").text("");
+     $("select[name=role_id]").val(null).trigger('change');
 });
 
 
