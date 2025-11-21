@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\RequisitionRequest;
 use App\Models\{Requisition, Category, Type, Status, Unit, Condition};
 use Illuminate\Http\Request;
 use Yajra\DataTables\DataTables;
@@ -77,20 +78,21 @@ class RequisitionController extends Controller
     ]);
     }
 
-    public function store(Request $request)
+    public function store(RequisitionRequest $request)
     {
+        dd($request->all());
         // validate and create
-        $data = $request->validate([
-            'request_code' => 'required|unique:requisitions,request_code',
-            'date' => 'required|date',
-            'product_id' => 'required|exists:products,id',
-            'quantity' => 'required|integer|min:1',
-            // other validations...
-        ]);
+        // $data = $request->validate([
+        //     'request_code' => 'required|unique:requisitions,request_code',
+        //     'date' => 'required|date',
+        //     'product_id' => 'required|exists:products,id',
+        //     'quantity' => 'required|integer|min:1',
+        //     // other validations...
+        // ]);
 
-        Requisition::create($data);
+        // Requisition::create($data);
 
-        return redirect()->route('requisitions.index')->with('success', 'Requisition created.');
+        // return redirect()->route('requisitions.index')->with('success', 'Requisition created.');
     }
 
     public function show($id)
@@ -98,6 +100,8 @@ class RequisitionController extends Controller
         $requisition = Requisition::with(['product.category', 'product.type', 'approvals'])->findOrFail($id);
         return view('requisitions.show', compact('requisition'));
     }
+
+    
 
     public function edit($id)
     {

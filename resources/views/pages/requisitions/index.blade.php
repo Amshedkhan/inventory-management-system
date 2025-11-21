@@ -78,7 +78,9 @@
 @endsection
 
 @push('extended-js')
+
 <script>
+
     $(document).ready(function() {
         var table = $('#requisitionTable').DataTable({
             processing: true,
@@ -155,5 +157,8 @@
             table.ajax.reload();
         });
     });
+
+
+    
 </script>
 @endpush

@@ -63,8 +63,9 @@
               <img
                 src="{{ asset('assets/icons/requisitions.png') }}"
                 alt=""
-                class="w-[20px] h-[20px] block "
-              />
+                class="w-[20px] h-[20px] block mr-[10px]"
+              /> Requisitions</a>
+              <li>
 
           <li>
             <a
@@ -90,7 +91,7 @@
           <li>
             <a
               href="#"
-              class="flex items-center p-4 px-2 text-white {{ request()->routeIs('requisitions.*') ? 'bg-[#00B6DB]' : '' }} hover:bg-[#00B6DB]  rounded-[10px]"
+              class="flex items-center p-4 px-2 text-white {{ request()->routeIs('notifications.*') ? 'bg-[#00B6DB]' : '' }} hover:bg-[#00B6DB]  rounded-[10px]"
             >
 
               <img
@@ -129,3 +130,5 @@
   </div>
   
 </aside>
+
+

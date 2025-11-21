@@ -12,14 +12,16 @@ Route::get('/forget-password',[AuthController::class, 'forgetPasswordPage'])->na
 
 Route::middleware(['auth'])->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'dashboard'])->name('dashboard');
-    Route::resource('user', UserManagmentController::class);
+    Route::resource('user', RequisitionController::class);
+    Route::resource('requisitions', RequisitionController::class);
+    Route::get('requisitions/data', [RequisitionController::class, 'data'])->name('requisitions.data');
 });
 
 
 
-Route::get('requisitions', [RequisitionController::class, 'index'])->name('requisitions.index');
-Route::get('requisitions/data', [RequisitionController::class, 'data'])->name('requisitions.data');
-Route::get('requisitions/create', [RequisitionController::class, 'create'])->name('requisitions.create');
+// Route::get('requisitions', [RequisitionController::class, 'index'])->name('requisitions.index');
+// Route::get('requisitions/data', [RequisitionController::class, 'data'])->name('requisitions.data');
+// Route::get('requisitions/create', [RequisitionController::class, 'create'])->name('requisitions.create');
 
 
 

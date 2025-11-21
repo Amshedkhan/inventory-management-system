@@ -23,9 +23,8 @@
         </div>
 
     </div>
-
-
-
+<form action="{{ route('requisitions.store') }}" method="POST" enctype="multipart/form-data">
+    @csrf
     <div class="flex flex-col lg:flex-row gap-6 mt-8">
 
         <div class="w-full lg:w-[60%] space-y-4">
@@ -60,13 +59,19 @@
                             </div>
                         </div>
 
+                        <span class="text-red-500 text-sm">
+                            @error('item_type')
+                                {{ $message }}
+                            @enderror
+                        </span>
+
                     </div>
 
 
                     <div>
 
                         <label class="mb-3 block">Category <span class="text-red-800">*</span></label>
-                        <select class="w-full bg-[#F8FAFC] text-[#1D384F] border border-black/20 rounded-[8px] !p-2.5">
+                        <select name="category_id" class="w-full select2 bg-[#F8FAFC] text-[#1D384F] border border-black/20 rounded-[8px] !p-2.5">
 
                             <option value="">Select Category</option>
                             @foreach($categories as $cat)
@@ -74,6 +79,11 @@
                             @endforeach
 
                         </select>
+                        <span class="text-red-500 text-sm">
+                            @error('category_id')
+                                {{ $message }}
+                            @enderror
+                        </span>
 
                     </div>
 
@@ -102,15 +112,19 @@
                     <div>
 
                         <label class="mb-3 block">Product Name <span class="text-red-800">*</span></label>
-                        <input type="text" placeholder="Enter product name" class="w-full bg-[#F8FAFC] text-[#1D384F] border border-black/20 rounded-[8px] !p-2.5">
-
+                        <input type="text" name="product_name" placeholder="Enter product name" class="w-full bg-[#F8FAFC] text-[#1D384F] border border-black/20 rounded-[8px] !p-2.5">
+                        <span class="text-red-500 text-sm">
+                            @error('product_name')
+                                {{ $message }}
+                            @enderror
+                        </span>
                     </div>
 
 
                     <div>
 
                         <label class="mb-3 block">Brand</label>
-                        <input type="text" placeholder="Enter brand name" class="w-full bg-[#F8FAFC] text-[#1D384F] border border-black/20 rounded-[8px] !p-2.5">
+                        <input type="text" name="product_brand" placeholder="Enter brand name" class="w-full bg-[#F8FAFC] text-[#1D384F] border border-black/20 rounded-[8px] !p-2.5">
 
                     </div>
 
@@ -118,7 +132,7 @@
                     <div>
 
                         <label class="mb-3 block">Model</label>
-                        <input type="text" placeholder="Enter model name" class="w-full bg-[#F8FAFC] text-[#1D384F] border border-black/20 rounded-[8px] !p-2.5">
+                        <input type="text" name="product_model" placeholder="Enter model name" class="w-full bg-[#F8FAFC] text-[#1D384F] border border-black/20 rounded-[8px] !p-2.5">
 
                     </div>
 
@@ -126,7 +140,7 @@
                     <div>
 
                         <label class="mb-3 block">Product Vendor</label>
-                        <input type="text" placeholder="Enter vendor name" class="w-full bg-[#F8FAFC] text-[#1D384F] border border-black/20 rounded-[8px] !p-2.5">
+                        <input type="text" name="product_vendor" placeholder="Enter vendor name" class="w-full bg-[#F8FAFC] text-[#1D384F] border border-black/20 rounded-[8px] !p-2.5">
 
                     </div>
 
@@ -154,15 +168,19 @@
                     <div>
 
                         <label class="mb-3 block">Quantity <span class="text-red-800">*</span></label>
-                        <input type="text" placeholder="Enter quantity" class="w-full bg-[#F8FAFC] text-[#1D384F] border border-black/20 rounded-[8px] !p-2.5">
-
+                        <input type="number" min="0" placeholder="Enter quantity" name="quantity" class="w-full bg-[#F8FAFC] text-[#1D384F] border border-black/20 rounded-[8px] !p-2.5">
+                        <span class="text-red-500 text-sm">
+                            @error('quantity')
+                                {{ $message }}
+                            @enderror
+                        </span>
                     </div>
 
 
                     <div>
 
                         <label class="mb-3 block">Unit of Measurement <span class="text-red-800">*</span></label>
-                        <select class="w-full bg-[#F8FAFC] text-[#1D384F] border border-black/20 rounded-[8px] !p-2.5">
+                        <select name="unit_id" class="w-full select2 bg-[#F8FAFC] text-[#1D384F] border border-black/20 rounded-[8px] !p-2.5">
 
                             <option>Select Unit</option>
                             @foreach($units as $unit)
@@ -170,14 +188,18 @@
                             @endforeach
 
                         </select>
-
+                        <span class="text-red-500 text-sm">
+                            @error('unit_id')
+                                {{ $message }}
+                            @enderror
+                        </span>
                     </div>
 
 
                     <div>
 
                         <label class="mb-3 block">Condition <span class="text-red-800">*</span></label>
-                        <select class="w-full bg-[#F8FAFC] text-[#1D384F] border border-black/20 rounded-[8px] !p-2.5">
+                        <select name="condition_id" class="w-full select2 bg-[#F8FAFC] text-[#1D384F] border border-black/20 rounded-[8px] !p-2.5">
 
                             <option>Select Condition</option>
                             @foreach($conditions as $condition)
@@ -185,7 +207,11 @@
                             @endforeach
 
                         </select>
-
+                        <span class="text-red-500 text-sm">
+                            @error('condition_id')
+                                {{ $message }}
+                            @enderror
+                        </span>
                     </div>
 
 
@@ -199,9 +225,13 @@
                                     <path d="M20 4a2 2 0 0 0-2-2h-2V1a1 1 0 0 0-2 0v1h-3V1a1 1 0 0 0-2 0v1H6V1a1 1 0 0 0-2 0v1H2a2 2 0 0 0-2 2v2h20V4ZM0 18a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8H0v10Zm5-8h10a1 1 0 0 1 0 2H5a1 1 0 0 1 0-2Z" />
                                 </svg>
                             </div>
-                            <input datepicker id="default-datepicker" type="text" class="bg-[#F8FAFC] border border-black/20 text-[#1D384F] rounded-lg focus:ring-0 focus:border-0 block w-full p-2.5" placeholder="Select date">
+                            <input datepicker name="request_date" id="default-datepicker" type="text" class="bg-[#F8FAFC] border border-black/20 text-[#1D384F] rounded-lg focus:ring-0 focus:border-0 block w-full p-2.5" placeholder="Select date">
                         </div>
-
+                        <span class="text-red-500 text-sm">
+                            @error('request_date')
+                                {{ $message }}
+                            @enderror
+                        </span>
                     </div>
 
 
@@ -286,22 +316,22 @@
 
                     <div class="flex justify-between items-center">
                         <p class="text-[14px] text-[#64748B]">Type:</p>
-                        <p class="text-[14px] font-semibold">Consumable</p>
+                        <p class="text-[14px] font-semibold request-type">-</p>
                     </div>
 
                     <div class="flex justify-between items-center">
                         <p class="text-[14px] text-[#64748B]">Category:</p>
-                        <p class="text-[14px] font-semibold">Not selected</p>
+                        <p class="text-[14px] font-semibold request-category">Not selected</p>
                     </div>
 
                     <div class="flex justify-between items-center">
-                        <p class="text-[14px] text-[#64748B]">Product:</p>
-                        <p class="text-[14px] font-semibold">Not entered</p>
+                        <p class="text-[14px] text-[#64748B] ">Product:</p>
+                        <p class="text-[14px] font-semibold product-name">Not entered</p>
                     </div>
 
                     <div class="flex justify-between items-center">
                         <p class="text-[14px] text-[#64748B]">Quantity:</p>
-                        <p class="text-[14px] font-semibold">Not entered</p>
+                        <p class="text-[14px] font-semibold quantity">Not entered</p>
                     </div>
 
                 </div>
@@ -334,7 +364,7 @@
 
                     <div>
                         <p class="text-[14px] text-[#64748B]">Name:</p>
-                        <p class="text-[16px] text-[#1D384F]">John Doe</p>
+                        <p class="text-[16px] text-[#1D384F]">{{ auth()->user()->name }}</p>
                     </div>
 
                     <div>
@@ -343,7 +373,7 @@
 
                         <div class="flex gap-3 items-center">
                             <img src="../assets/laptop-icon.svg" alt="">
-                            <p class="text-[16px] text-[#1D384F]">Software Engineer</p>
+                            <p class="text-[16px] text-[#1D384F]">{{ auth()->user()->designation }}</p>
                         </div>
 
                     </div>
@@ -354,7 +384,7 @@
 
                         <div class="flex gap-3 items-center">
                             <img src="../assets/phone.svg" alt="">
-                            <p class="text-[16px] text-[#1D384F]">IT Department</p>
+                            <p class="text-[16px] text-[#1D384F]">{{ auth()->user()->department }}</p>
                         </div>
 
                     </div>
@@ -362,7 +392,8 @@
 
                     <div>
                         <p class="text-[14px] text-[#64748B]">Request Date:</p>
-                        <p class="text-[16px] text-[#1D384F]">10/6/2025</p>
+                        <p class="text-[16px] text-[#1D384F] request-date">{{ \Carbon\Carbon::now()->format('F j, Y') }}
+                        </p>
                     </div>
 
                 </div>
@@ -375,7 +406,7 @@
 
                 <div class="space-y-3">
 
-                    <button class="w-full !py-2.5 bg-[#1D384F] text-white rounded-[8px] flex justify-center gap-4 cursor-pointer">
+                    <button type="submit" class="w-full !py-2.5 bg-[#1D384F] text-white rounded-[8px] flex justify-center gap-4 cursor-pointer">
                         <img src="../assets/send.svg" alt="">
                         Submit Request
                     </button>
@@ -399,6 +430,7 @@
         </div>
 
     </div>
+</form>
 
 
 
@@ -407,5 +439,8 @@
 @endsection
 
 @push('extended-js')
-
+<script src="{{ asset('core/request/main.js') }}"></script>
+<script>
+    window.categories = @json($categories);
+</script>
 @endpush
