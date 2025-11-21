@@ -7,10 +7,16 @@ use Illuminate\Support\Facades\Route;
 
 
 
-Route::get('/',[AuthController::class,'loginPage'])->name('login.page');
-Route::get('/dashboard',[DashboardController::class,'dashboard'])->name('dashboard');
+Route::get('/', [AuthController::class, 'loginPage'])->name('login');
+Route::post('/login', [AuthController::class, 'login'])->name('login.submit');
+Route::post('/logout',[AuthController::class, 'logout'])->name('logout');
 
-Route::resource('user',UserManagmentController::class);
+Route::middleware(['auth'])->group(function () {
+    Route::get('/dashboard', [DashboardController::class, 'dashboard'])->name('dashboard');
+    Route::resource('user', UserManagmentController::class);
+});
+
+
 
 
 

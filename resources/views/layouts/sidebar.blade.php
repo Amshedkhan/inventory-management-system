@@ -68,10 +68,13 @@
 
         
         <div class="px-3 pb-3">
-          <button class="bg-white rounded-[10px] flex justify-center items-center gap-2 py-3 w-full text-[#1D384F] cursor-pointer">
-            <img src="../assets/export-icon.svg" alt="">
-            Logout
-          </button>
+          <form action="{{ route('logout') }}" method="POST">
+            @csrf
+            <button class="bg-white rounded-[10px] flex justify-center items-center gap-2 py-3 w-full text-[#1D384F] cursor-pointer">
+              <img src="../assets/export-icon.svg" alt="">
+              Logout
+            </button>
+          </form>
         </div>
 
       </div>
